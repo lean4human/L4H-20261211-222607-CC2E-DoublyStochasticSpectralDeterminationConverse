@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222607-CC2E-DoublyStochasticSpectralDeterminationConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $\\Delta_n$ be the set of real $n\\times n$ doubly stochastic matrices, and let $\\Delta_n^{\\mathrm{s}}$ be its symmetric part. Suppose $A\\in\\Delta_n^{\\mathrm{s}}$ and every $B\\in\\Delta_n^{\\mathrm{s}}$ that is similar to $A$ is permutation similar to $A$. Must every $B\\in\\Delta_n$ that is similar to $A$ also be permutation similar to $A$?",
+          "title": "Does spectral determination among symmetric doubly stochastic matrices extend to all doubly stochastic matrices?",
+          "value": "The question asks whether uniqueness up to permutation similarity within the symmetric doubly stochastic class guarantees the same uniqueness within the full doubly stochastic class."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $\\Delta_n$ 为所有 $n\\times n$ 实双随机矩阵的集合，记 $\\Delta_n^{\\mathrm{s}}$ 为其中的对称矩阵所成的集合。设 $A\\in\\Delta_n^{\\mathrm{s}}$，且 $\\Delta_n^{\\mathrm{s}}$ 中每个与 $A$ 相似的矩阵 $B$ 都与 $A$ 置换相似。那么，$\\Delta_n$ 中每个与 $A$ 相似的矩阵 $B$ 是否也都与 $A$ 置换相似？",
+          "title": "在对称双随机矩阵中由谱确定，是否也在所有双随机矩阵中由谱确定？",
+          "value": "此题问，在对称双随机矩阵类中成立的置换相似意义下的唯一性，能否推广到整个双随机矩阵类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bassam Mourad",
+          "Hassan Abbas"
+        ],
+        "locator": "Section One, printed page two, the paragraph immediately before Problem One dot Four",
+        "path": "README.md",
+        "prior_credit": "Bassam Mourad and Hassan Abbas explicitly raised this question in the introduction of their preprint.",
+        "revision": "e28e09aba150a4f75778e85d1cde60de5739deb2",
+        "sha256": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5"
+      },
+      "state": "preparing",
+      "target_digest": "65e6cda502279a5ce241be0d6f083908d6a339370f102280f36000c7af56ab45"
+    }
+  }
 }
