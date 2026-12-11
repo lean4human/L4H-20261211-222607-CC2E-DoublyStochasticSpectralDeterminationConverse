@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\Delta_n$ be the set of real $n\\times n$ doubly stochastic matrices, and let $\\Delta_n^{\\mathrm{s}}$ be its symmetric part.",
+      "id": "order-and-doubly-stochastic-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    let ds : Set (Matrix (Fin n) (Fin n) ℝ) := doublyStochastic ℝ (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $A\\in\\Delta_n^{\\mathrm{s}}$",
+      "id": "symmetric-reference-matrix",
+      "lean_fragment": "∀ A : Matrix (Fin n) (Fin n) ℝ,\n      A ∈ ds → A.IsSymm →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two real matrices $A$ and $B$ of the same order are similar if $B=S^{-1}AS$ for some invertible real matrix $S$.",
+      "id": "ordinary-real-similarity",
+      "lean_fragment": "IsConj A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They are permutation similar if $B=P^{\\mathsf T}AP$ for some permutation matrix $P$ of that order.",
+      "id": "permutation-similarity",
+      "lean_fragment": "∃ σ : Equiv.Perm (Fin n),\n        B = (σ.permMatrix ℝ).transpose * A * σ.permMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $B\\in\\Delta_n^{\\mathrm{s}}$ that is similar to $A$ is permutation similar to $A$.",
+      "id": "determination-in-the-symmetric-class",
+      "lean_fragment": "(∀ B : Matrix (Fin n) (Fin n) ℝ,\n        B ∈ ds → B.IsSymm → IsConj A B → permSimilar A B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every $B\\in\\Delta_n$ that is similar to $A$ also be permutation similar to $A$?",
+      "id": "determination-in-the-full-class",
+      "lean_fragment": "∀ B : Matrix (Fin n) (Fin n) ℝ,\n        B ∈ ds → IsConj A B → permSimilar A B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e28e09aba150a4f75778e85d1cde60de5739deb2",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition makes the two comparison classes explicit and asks for an implication from symmetric spectral determination to full spectral determination, with permutation similarity as the required equivalence.",
+      "credit": "Bassam Mourad and Hassan Abbas posed this unnumbered converse in the introduction of their 2013 preprint, in the paragraph immediately before Problem One dot Four.",
+      "motivation": "A symmetric doubly stochastic matrix can be compared with similar matrices in the symmetric class or in the full doubly stochastic class. The question asks whether determination in the symmetric class already gives determination in the full class.",
+      "statement": "For each positive integer $n$, let $\\Delta_n$ be the set of real $n\\times n$ doubly stochastic matrices, and let $\\Delta_n^{\\mathrm{s}}$ be its symmetric part. Suppose $A\\in\\Delta_n^{\\mathrm{s}}$ and every $B\\in\\Delta_n^{\\mathrm{s}}$ that is similar to $A$ is permutation similar to $A$. Must every $B\\in\\Delta_n$ that is similar to $A$ also be permutation similar to $A$?",
+      "title": "Does spectral determination among symmetric doubly stochastic matrices extend to all doubly stochastic matrices?"
+    },
+    "zh": {
+      "contribution": "形式命题明确给出两种相似矩阵的取值范围，表达从对称类中的谱确定性到全类中的谱确定性的蕴含，并以置换相似为所要求的等价关系。",
+      "credit": "巴萨姆·穆拉德和哈桑·阿巴斯在二零一三年预印本第一节中提出这一无编号的逆命题，原句位于问题一点四之前的一段。",
+      "motivation": "对称双随机矩阵可以在对称双随机矩阵类中与相似矩阵比较，也可以在整个双随机矩阵类中比较。此题询问较小范围内的谱确定性是否足以推出较大范围内的谱确定性。",
+      "statement": "对每个正整数 $n$，记 $\\Delta_n$ 为所有 $n\\times n$ 实双随机矩阵的集合，记 $\\Delta_n^{\\mathrm{s}}$ 为其中的对称矩阵所成的集合。设 $A\\in\\Delta_n^{\\mathrm{s}}$，且 $\\Delta_n^{\\mathrm{s}}$ 中每个与 $A$ 相似的矩阵 $B$ 都与 $A$ 置换相似。那么，$\\Delta_n$ 中每个与 $A$ 相似的矩阵 $B$ 是否也都与 $A$ 置换相似？",
+      "title": "在对称双随机矩阵中由谱确定，是否也在所有双随机矩阵中由谱确定？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222607-CC2E-DoublyStochasticSpectralDeterminationConverse",
+  "review_scope": {
+    "boundary_cases": "The unique doubly stochastic matrix of order one is the unit matrix. The source restricts the order to at least two when defining the special zero-diagonal matrix, which plays no role in this question. Zero entries are allowed at every order.",
+    "correspondence": {
+      "conclusion": "Every doubly stochastic matrix of the same order that is similar to the chosen matrix is permutation similar to it.",
+      "correspondence": "The Lean matrix type fixes the order and scalar field. The first comparison uses stochasticity and symmetry, while the second uses stochasticity alone. Both use unit conjugacy and the same existential permutation relation.",
+      "definitions": "Doubly stochastic matrices have real nonnegative entries and unit row and column sums. The symmetric class also requires symmetry. Ordinary similarity is conjugation by an invertible real matrix. Permutation similarity uses a permutation matrix and its transpose.",
+      "hypotheses": "Fix any positive order and any real symmetric doubly stochastic matrix. Assume that every similar matrix in the symmetric doubly stochastic class is permutation similar to the chosen matrix.",
+      "reviewer": "site-review-oVDdN8apRA_5DVfSR72tJrQx3ncS8jEpX2d07Q6yp1I",
+      "scope": "The target is the unnumbered converse in Section One, printed page two. Problem One dot Four asks for a classification, and Conjecture Five dot One asserts a necessary segment condition at positive trace.",
+      "source_statement": "On printed page two, the authors define determination in the full and symmetric doubly stochastic classes, state the implication from the full class to the symmetric class, and ask whether its converse holds."
+    },
+    "dependencies": "The target imports Mathlib and uses its real matrix, doubly stochastic, symmetry, monoid unit conjugacy, and permutation matrix definitions.",
+    "domains": "The order ranges over positive integers. The reference matrix and both comparison matrices range over real square matrices with the same finite index type.",
+    "nonvacuity": "At each positive order the identity is symmetric and doubly stochastic. Its only similar matrix is itself, so the premise of determination among symmetric matrices is realized.",
+    "preparer": "site-publication-e28e09aba150a4f75778e85d1cde60de5739deb2",
+    "reviewer": "site-review-oVDdN8apRA_5DVfSR72tJrQx3ncS8jEpX2d07Q6yp1I",
+    "source_sha256": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5",
+    "target_digest": "65e6cda502279a5ce241be0d6f083908d6a339370f102280f36000c7af56ab45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bassam Mourad",
+      "Hassan Abbas"
+    ],
+    "locator": "Section One, printed page two, the paragraph immediately before Problem One dot Four",
+    "path": "README.md",
+    "prior_credit": "Bassam Mourad and Hassan Abbas explicitly raised this question in the introduction of their preprint.",
+    "revision": "e28e09aba150a4f75778e85d1cde60de5739deb2",
+    "sha256": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5"
+  },
+  "source_digest": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5",
+  "sources": {
+    "README.md": {
+      "sha256": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let ds : Set (Matrix (Fin n) (Fin n) ℝ) := doublyStochastic ℝ (Fin n)\n    let permSimilar (A B : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      ∃ σ : Equiv.Perm (Fin n),\n        B = (σ.permMatrix ℝ).transpose * A * σ.permMatrix ℝ\n    ∀ A : Matrix (Fin n) (Fin n) ℝ,\n      A ∈ ds → A.IsSymm →\n      (∀ B : Matrix (Fin n) (Fin n) ℝ,\n        B ∈ ds → B.IsSymm → IsConj A B → permSimilar A B) →\n      ∀ B : Matrix (Fin n) (Fin n) ℝ,\n        B ∈ ds → IsConj A B → permSimilar A B\n",
+    "state": "preparing",
+    "target_digest": "65e6cda502279a5ce241be0d6f083908d6a339370f102280f36000c7af56ab45"
+  },
+  "target_id": "proposition"
+}
