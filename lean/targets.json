@@ -24,6 +24,30 @@
           "value": "此题问，在对称双随机矩阵类中成立的置换相似意义下的唯一性，能否推广到整个双随机矩阵类。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique doubly stochastic matrix of order one is the unit matrix. The source restricts the order to at least two when defining the special zero-diagonal matrix, which plays no role in this question. Zero entries are allowed at every order.",
+        "correspondence": {
+          "conclusion": "Every doubly stochastic matrix of the same order that is similar to the chosen matrix is permutation similar to it.",
+          "correspondence": "The Lean matrix type fixes the order and scalar field. The first comparison uses stochasticity and symmetry, while the second uses stochasticity alone. Both use unit conjugacy and the same existential permutation relation.",
+          "definitions": "Doubly stochastic matrices have real nonnegative entries and unit row and column sums. The symmetric class also requires symmetry. Ordinary similarity is conjugation by an invertible real matrix. Permutation similarity uses a permutation matrix and its transpose.",
+          "hypotheses": "Fix any positive order and any real symmetric doubly stochastic matrix. Assume that every similar matrix in the symmetric doubly stochastic class is permutation similar to the chosen matrix.",
+          "reviewer": "site-review-oVDdN8apRA_5DVfSR72tJrQx3ncS8jEpX2d07Q6yp1I",
+          "scope": "The target is the unnumbered converse in Section One, printed page two. Problem One dot Four asks for a classification, and Conjecture Five dot One asserts a necessary segment condition at positive trace.",
+          "source_statement": "On printed page two, the authors define determination in the full and symmetric doubly stochastic classes, state the implication from the full class to the symmetric class, and ask whether its converse holds."
+        },
+        "dependencies": "The target imports Mathlib and uses its real matrix, doubly stochastic, symmetry, monoid unit conjugacy, and permutation matrix definitions.",
+        "domains": "The order ranges over positive integers. The reference matrix and both comparison matrices range over real square matrices with the same finite index type.",
+        "evidence": {
+          "audit_sha256": "43f633be55e340c1b98b5bb8326c8572a97c76891ea7334fa859360729c86814",
+          "owner_pull_request": 1,
+          "proposal_sha256": "253bfd9257e916590984c7146e08936d2ea6db3c26ce1c17f67c969db2ec21b7"
+        },
+        "nonvacuity": "At each positive order the identity is symmetric and doubly stochastic. Its only similar matrix is itself, so the premise of determination among symmetric matrices is realized.",
+        "preparer": "site-publication-e28e09aba150a4f75778e85d1cde60de5739deb2",
+        "reviewer": "site-review-oVDdN8apRA_5DVfSR72tJrQx3ncS8jEpX2d07Q6yp1I",
+        "source_sha256": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5",
+        "target_digest": "65e6cda502279a5ce241be0d6f083908d6a339370f102280f36000c7af56ab45"
+      },
       "source": {
         "authors": [
           "Bassam Mourad",
@@ -35,7 +59,7 @@
         "revision": "e28e09aba150a4f75778e85d1cde60de5739deb2",
         "sha256": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65e6cda502279a5ce241be0d6f083908d6a339370f102280f36000c7af56ab45"
     }
   }

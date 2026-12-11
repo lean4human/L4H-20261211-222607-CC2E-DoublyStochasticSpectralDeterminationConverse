@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one yields the single doubly stochastic matrix with entry one. The order bound in the paper for its special zero-diagonal matrix concerns a different definition.",
+      "clause": "order-and-doubly-stochastic-domain",
+      "conclusion": "The outer assertion applies uniformly at every positive order. The inner comparison classes use the same square matrix type.",
+      "definitions": "The real doubly stochastic set consists of entrywise nonnegative matrices whose row sums and column sums each equal one.",
+      "dependencies": "Mathlib supplies the square matrix type, the real scalar field, the finite index type, and the doubly stochastic set.",
+      "hypotheses": "Positive order determines both dimensions. The same doubly stochastic set is available to every subsequent reference or comparison matrix.",
+      "nonvacuity": "The identity matrix belongs to the real doubly stochastic set at every positive order, providing an element of both comparison classes.",
+      "quantifiers": "The outer universal binder covers each positive natural number. Both matrix index types are the finite type of that cardinality.",
+      "scope_and_credit": "The matrix domain comes from Mourad and Abbas on printed page one, where they define both the full and symmetric doubly stochastic classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Symmetry allows the identity and reducible matrices. Doubly stochastic membership allows zero entries, including on the diagonal.",
+      "clause": "symmetric-reference-matrix",
+      "conclusion": "For each reference matrix satisfying both premises, the target asserts the implication between the two spectral determination properties.",
+      "definitions": "Membership in the symmetric doubly stochastic class is the conjunction of membership in the full doubly stochastic set and equality to the transpose.",
+      "dependencies": "The reference matrix uses the shared Mathlib doubly stochastic set and the matrix symmetry predicate.",
+      "hypotheses": "The two successive premises require stochasticity and symmetry of the reference matrix, independent of its trace and reducibility.",
+      "nonvacuity": "At every positive order the identity is a symmetric doubly stochastic reference matrix and also satisfies the internal determination premise.",
+      "quantifiers": "After fixing the order, the proposition quantifies universally over the reference matrix of that order.",
+      "scope_and_credit": "The reference restriction is explicit in the source sentence that immediately precedes the converse question on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A symmetric reference matrix and a potentially nonsymmetric comparator still use the same real similarity relation. Equal characteristic polynomials alone are weaker for this comparison.",
+      "clause": "ordinary-real-similarity",
+      "conclusion": "A matrix enters the relevant comparison through actual real similarity. The required equivalence then is permutation similarity.",
+      "definitions": "Monoid conjugacy uses a matrix unit. Inverting that unit exchanges the two equivalent orders of conjugation and yields the displayed change-of-basis formula.",
+      "dependencies": "Mathlib supplies unit conjugacy on the multiplicative monoid of square real matrices, whose units are the invertible matrices.",
+      "hypotheses": "The similarity premise is the same in both comparisons. The conjugating matrix is an arbitrary invertible real matrix of the fixed order.",
+      "nonvacuity": "The identity change of basis makes every reference matrix similar to itself, so both universal comparison domains include it.",
+      "quantifiers": "For each fixed pair of same-order real matrices, ordinary similarity requires the existence of an invertible real change of basis.",
+      "scope_and_credit": "The paper uses ordinary similarity on printed page two, an invertible change of basis in Lemma Two dot Eight, and discusses cospectrality separately on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation is valid, including at order one, so the relation also covers equality of the matrices.",
+      "clause": "permutation-similarity",
+      "conclusion": "The identity required in each comparison writes the second matrix as the transpose of the permutation matrix times the first matrix times the permutation matrix.",
+      "definitions": "A permutation of the finite index type gives a real permutation matrix. Lean forms its ordinary transpose and the same ordered matrix product as the source.",
+      "dependencies": "The local relation uses Mathlib finite permutations, permutation matrices, transpose, and matrix multiplication.",
+      "hypotheses": "Both matrices have the same fixed order and entries in the reals. The permutation acts on that common index type.",
+      "nonvacuity": "Each matrix is permutation similar to itself by the identity permutation, which witnesses the required equality for a self-comparison.",
+      "quantifiers": "The existential permutation is chosen for the particular pair of matrices. Each compared matrix may have its own witness.",
+      "scope_and_credit": "This is the exact equivalence relation defined by Mourad and Abbas on printed page two and used in both of their determination definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All traces of the reference matrix allowed by double stochasticity can occur in this premise. No separate trace bound or irreducibility restriction is introduced.",
+      "clause": "determination-in-the-symmetric-class",
+      "conclusion": "For each such comparison matrix the premise requires permutation similarity. The entire nested universal assertion is the antecedent of the desired implication.",
+      "definitions": "The conjunction of doubly stochastic membership and symmetry selects the symmetric class, and unit conjugacy selects the similar matrices within that class.",
+      "dependencies": "The premise uses the same Mathlib stochasticity, symmetry, and conjugacy definitions as the reference and the local permutation relation.",
+      "hypotheses": "A comparison matrix in this premise must be doubly stochastic, symmetric, and similar to the symmetric reference matrix.",
+      "nonvacuity": "The identity reference satisfies this premise at every positive order because conjugation leaves the identity unchanged.",
+      "quantifiers": "The inner universal binder covers every real comparison matrix of the fixed order. The permutation witness may depend on that matrix.",
+      "scope_and_credit": "The paper defines determination in the symmetric class immediately before posing its converse question. This is the antecedent of that converse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both symmetric and nonsymmetric doubly stochastic comparators fall under this universal conclusion when they are similar to the reference.",
+      "clause": "determination-in-the-full-class",
+      "conclusion": "Every such comparator must be permutation similar to the reference, giving the implication from determination in the symmetric class to determination in the full class.",
+      "definitions": "Membership in the full doubly stochastic set tests nonnegativity and both stochastic sums. Symmetry is not part of that set definition.",
+      "dependencies": "The conclusion reuses the shared doubly stochastic set, the same ordinary conjugacy relation, and the local permutation relation.",
+      "hypotheses": "The reference remains symmetric and satisfies determination within the symmetric class. The consequent compares it with any doubly stochastic matrix similar to it.",
+      "nonvacuity": "The reference itself remains a comparator in the full class. Its identity permutation provides an instance of the required equivalence.",
+      "quantifiers": "The consequent has a fresh universal binder over every real comparison matrix of the fixed order, with a permutation witness for each qualifying matrix.",
+      "scope_and_credit": "Mourad and Abbas expressly ask for this direction on printed page two. Their preceding implication follows from inclusion of the symmetric class in the full class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "253bfd9257e916590984c7146e08936d2ea6db3c26ce1c17f67c969db2ec21b7",
+  "repository": "lean4human/L4H-20261211-222607-CC2E-DoublyStochasticSpectralDeterminationConverse",
+  "reviewer_operation": "site-review-oVDdN8apRA_5DVfSR72tJrQx3ncS8jEpX2d07Q6yp1I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages one and two supply the two matrix classes and both determination predicates. The text immediately before Problem One dot Four asks for the reverse of the implication given there, so the frozen proposition quantifies over positive orders and symmetric reference matrices, assumes determination among similar symmetric doubly stochastic matrices, and concludes determination among all similar doubly stochastic matrices. Ordinary similarity and permutation similarity are accounted for separately. The order-one case agrees with the source definitions. The segment conjecture, the adjacent classification questions, and the paper’s special-case results have their own scopes.",
+  "source_digest": "eff0bd9e9f3c93b2fb2f8a629f9275c928ac898aaa061ae3f41bb212c751ebe5",
+  "target_id": "proposition"
+}
