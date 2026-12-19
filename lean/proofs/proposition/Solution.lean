@@ -2,17 +2,16 @@ import Target
 
 open Matrix
 
-noncomputable section
 
 private abbrev M4 := Matrix (Fin 4) (Fin 4) ℝ
 
-private def A : M4 :=
+private noncomputable def A : M4 :=
   !![0, 1/2, 1/4, 1/4;
      1/2, 0, 1/4, 1/4;
      1/4, 1/4, 0, 1/2;
      1/4, 1/4, 1/2, 0]
 
-private def B : M4 :=
+private noncomputable def B : M4 :=
   !![0, 5/12, 1/3, 1/4;
      3/4, 0, 1/4, 0;
      0, 1/4, 0, 3/4;
@@ -61,7 +60,30 @@ private theorem B_conj : IsConj A B := by
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [S,A,B,Matrix.mul_apply,Fin.sum_univ_four]
 
-set_option maxHeartbeats 600000 in
+private theorem matching_weights (a b c : ℝ) (habc : a+b+c=1)
+    (ha0 : (a-1/2)*(a-1/4)^2=0)
+    (hb0 : (b-1/2)*(b-1/4)^2=0)
+    (hc0 : (c-1/2)*(c-1/4)^2=0) :
+    ∃ σ : Equiv.Perm (Fin 4), W a b c = (σ.permMatrix ℝ).transpose * A * σ.permMatrix ℝ := by
+  have split (x : ℝ) (h : (x-1/2)*(x-1/4)^2=0) : x=1/2 ∨ x=1/4 := by
+    rcases mul_eq_zero.mp h with h|h
+    · left; linarith
+    · right
+      by_contra hx
+      exact (pow_ne_zero 2 (sub_ne_zero.mpr hx)) h
+  rcases split a ha0 with ha|ha <;> rcases split b hb0 with hb|hb <;> rcases split c hc0 with hc'|hc' <;>
+    try (exfalso; linarith)
+  all_goals rw [ha,hb,hc']
+  · use Equiv.refl _
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A,W]
+  · use Equiv.swap (1 : Fin 4) 2
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A,W,Matrix.transpose_permMatrix,PEquiv.toMatrix_toPEquiv_mul,PEquiv.mul_toMatrix_toPEquiv,Matrix.submatrix_apply,Equiv.swap_apply_def,Equiv.Perm.inv_def]
+  · use Equiv.swap (1 : Fin 4) 3
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A,W,Matrix.transpose_permMatrix,PEquiv.toMatrix_toPEquiv_mul,PEquiv.mul_toMatrix_toPEquiv,Matrix.submatrix_apply,Equiv.swap_apply_def,Equiv.Perm.inv_def]
+
 private theorem symmetric_rigid (X : M4) (hX : X ∈ doublyStochastic ℝ (Fin 4))
     (hs : X.IsSymm) (hc : IsConj A X) :
     ∃ σ : Equiv.Perm (Fin 4), X = (σ.permMatrix ℝ).transpose * A * σ.permMatrix ℝ := by
@@ -110,24 +132,8 @@ private theorem symmetric_rigid (X : M4) (hX : X ∈ doublyStochastic ℝ (Fin 4
     linear_combination b^2*habc - b*hpair + hp
   have hc0 : (c-1/2)*(c-1/4)^2=0 := by
     linear_combination c^2*habc - c*hpair + hp
-  have split (x : ℝ) (h : (x-1/2)*(x-1/4)^2=0) : x=1/2 ∨ x=1/4 := by
-    rcases mul_eq_zero.mp h with h|h
-    · left; linarith
-    · right
-      by_contra hx
-      exact (pow_ne_zero 2 (sub_ne_zero.mpr hx)) h
-  rcases split a ha0 with ha|ha <;> rcases split b hb0 with hb|hb <;> rcases split c hc0 with hc'|hc' <;>
-    try (exfalso; linarith)
-  all_goals rw [hW,ha,hb,hc']
-  · use Equiv.refl _
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [A,W,Matrix.mul_apply,Fin.sum_univ_four,Equiv.Perm.permMatrix,Matrix.transpose_apply]
-  · use Equiv.swap (1 : Fin 4) 2
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [A,W,Matrix.mul_apply,Fin.sum_univ_four,Equiv.Perm.permMatrix,Matrix.transpose_apply,Equiv.swap_apply_def]
-  · use Equiv.swap (1 : Fin 4) 3
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [A,W,Matrix.mul_apply,Fin.sum_univ_four,Equiv.Perm.permMatrix,Matrix.transpose_apply,Equiv.swap_apply_def]
+  rw [hW]
+  exact matching_weights a b c habc ha0 hb0 hc0
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
